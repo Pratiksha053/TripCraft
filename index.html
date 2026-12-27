@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  TripCraft - Group Travel Planning & Expense Management System
+  File: frontend/index.html
+  Purpose: Structure and layout for all 9 pages of the TripCraft web app.
+  Tech Stack: HTML5 + CSS3 + Vanilla JavaScript
+  Backend (Upcoming): C++17 + Crow REST API + SQLite3
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripCraft — Plan Together. Travel Better. Explore More.</title>
+
+  <!-- Modern Google Fonts (falls back gracefully to system fonts offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ========================================================================
+       NAVIGATION BAR (Sticky top bar shared across all pages)
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <!-- Brand logo (clicking always navigates to Home) -->
+      <a href="#home" class="brand" data-page="home" aria-label="TripCraft Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Trip<span>Craft</span></span>
+        </span>
+      </a>
+
+      <!-- Mobile hamburger toggle button -->
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigation links for all 9 pages -->
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <button type="button" class="nav-link active" data-page="home">Home</button>
+        <button type="button" class="nav-link" data-page="destinations">Destinations</button>
+        <button type="button" class="nav-link" data-page="plan">Plan a Trip</button>
+        <button type="button" class="nav-link" data-page="itinerary">Itinerary</button>
+        <button type="button" class="nav-link" data-page="budget">Budget</button>
+        <button type="button" class="nav-link" data-page="expenses">Expenses</button>
+        <button type="button" class="nav-link" data-page="trips">My Trips</button>
+        <button type="button" class="nav-link" data-page="about">About</button>
+        <button type="button" class="nav-link" data-page="contact">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Subtle status strip so users always know whether C++ API or Demo Mode is active -->
+  <div class="status-strip" id="statusStrip">
+    <div class="container status-strip-inner">
+      <div class="status-pill" id="backendStatusPill">
+        <span class="status-dot"></span>
+        <span id="backendStatusText">Frontend Demo Mode — saved in browser (C++ backend not connected yet)</span>
+      </div>
+      <span class="status-note">Estimated budgets only · No live bookings or real payment transfers</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA
+       JavaScript toggles `.active` on one <section class="page"> at a time.
+       This gives smooth, instant navigation without page reloads.
+       ======================================================================== -->
+  <main id="appMain">
+    <!-- ----------------------------------------------------------------------
+         PAGE A: HOME
+         ---------------------------------------------------------------------- -->
+    <section id="page-home" class="page active" aria-labelledby="heroHeading">
+      <!-- Hero Banner -->
+      <div class="hero">
+        <div class="hero-bg" style="background-image: url('images/hero.jpg');"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <span class="hero-badge">Plan Together. Travel Better. Explore More.</span>
+          <h1 id="heroHeading">Your Next Adventure<br />Starts Here.</h1>
+          <p class="hero-subtitle">
+            TripCraft helps friends, families, and college groups plan itineraries,
+            estimate trip budgets, and split expenses fairly — all in one clean workspace.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-accent btn-lg" data-goto="plan">
+              Start Planning
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+            <button type="button" class="btn btn-outline-light btn-lg" data-goto="destinations">
+              Explore Destinations
+            </button>
+          </div>
+
+          <!-- Quick live stats bar -->
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong id="homeStatDestinations">8</strong>
+              <span>Curated Destinations</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="homeStatTrips">1</strong>
+              <span>Saved Trips</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="homeStatTravellers">5</strong>
+              <span>Demo Travellers</span>
+            </div>
+            <div class="hero-stat">
+              <strong>C++17</strong>
+              <span>Planned OOP Backend</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Destinations Preview -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <span class="section-eyebrow">Top Picks Across India</span>
+              <h2 class="section-title">Popular Destinations</h2>
+              <p class="section-desc">Handpicked group-friendly getaways with approximate 5-day budget estimates per person.</p>
+            </div>
+            <button type="button" class="btn btn-outline" data-goto="destinations">
+              View All 8 Destinations
+            </button>
+          </div>
+          <!-- Filled dynamically by script.js -->
+          <div class="grid grid-4" id="popularDestinationsGrid"></div>
+        </div>
+      </section>
+
+      <!-- How TripCraft Works -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header center">
+            <span class="section-eyebrow">Simple 3-Step Workflow</span>
+            <h2 class="section-title">How TripCraft Works</h2>
+            <p class="section-desc">From rough group idea to crystal-clear cost sharing in just a few minutes.</p>
+          </div>
+          <div class="grid grid-3 steps-grid">
+            <article class="step-card">
+              <div class="step-number">01</div>
+              <h3>Create Your Group Trip</h3>
+              <p>Pick a destination, set dates, select your travel style (Budget, Standard, or Premium), and add fellow travellers.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-number">02</div>
+              <h3>Build Itinerary &amp; Budget</h3>
+              <p>Organise day-wise activities and estimate transport (Bus, Train, Flight), stay, food, and activity costs together.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-number">03</div>
+              <h3>Split Expenses Fairly</h3>
+              <p>Log who paid for each bill and select participating travellers. TripCraft calculates equal shares and who owes whom.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features & Benefits -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header center">
+            <span class="section-eyebrow">Everything Your Group Needs</span>
+            <h2 class="section-title">Features &amp; Benefits</h2>
+            <p class="section-desc">Built to end messy group chats, forgotten bills, and confusing travel spreadsheets.</p>
+          </div>
+          <div class="grid grid-3">
+            <article class="feature-card">
+              <div class="feature-icon icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <h3>Group-First Planning</h3>
+              <p>Keep destination, dates, travel style, and group members organised in a single shared trip dashboard.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon icon-sky">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </div>
+              <h3>Day-Wise Itineraries</h3>
+              <p>Add, edit, and remove sightseeing spots and activities by day so everyone knows the plan ahead of time.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon icon-orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </div>
+              <h3>Clear Budget Estimates</h3>
+              <p>Break down transport, hotel, food, activities, and extras to see both total cost and per-person budget instantly.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              </div>
+              <h3>Fair Expense Splitting</h3>
+              <p>Divide shared bills equally among selected participants and get simple settlement suggestions showing who owes whom.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon icon-navy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>
+              </div>
+              <h3>Transport Fare Comparison</h3>
+              <p>Compare estimated fares across Bus, Train, and Flight — powered by C++ inheritance and polymorphism in the backend.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon icon-sky">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
+              <h3>True C++17 OOP Design</h3>
+              <p>Architected as a college OOPM project with Crow REST APIs, SQLite persistence, and all 12 core OOP concepts.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Call to Action Banner -->
+      <section class="section cta-section">
+        <div class="container cta-box">
+          <div>
+            <h2>Ready to plan your group's next getaway?</h2>
+            <p>Create your first trip in under a minute — complete with budget estimates and expense splitting.</p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-accent btn-lg" data-goto="plan">Create a Trip</button>
+            <button type="button" class="btn btn-outline-light btn-lg" data-goto="expenses">Try Expense Splitter</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE B: EXPLORE DESTINATIONS
+         ---------------------------------------------------------------------- -->
+    <section id="page-destinations" class="page" aria-labelledby="destinationsHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow light">Discover India</span>
+          <h1 id="destinationsHeading">Explore Destinations</h1>
+          <p>Browse 8 popular destinations across India. All displayed budgets are <strong>approximate estimates</strong> per person for a 5-day trip (not live pricing).</p>
+        </div>
+      </div>
+
+      <div class="container section-tight">
+        <!-- Search & Category Filters -->
+        <div class="filter-bar">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="destinationSearch" class="form-control" placeholder="Search destination or attraction (e.g., Goa, Trek, Lake)..." />
+          </div>
+          <div class="filter-chips" id="destinationFilters">
+            <button type="button" class="chip active" data-category="All">All</button>
+            <button type="button" class="chip" data-category="Beach">Beach</button>
+            <button type="button" class="chip" data-category="Mountains">Mountains</button>
+            <button type="button" class="chip" data-category="Heritage">Heritage</button>
+            <button type="button" class="chip" data-category="Nature & Spiritual">Nature &amp; Spiritual</button>
+          </div>
+        </div>
+
+        <!-- Notice about estimated pricing -->
+        <div class="info-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span><strong>Note:</strong> All 5-day costs shown below are approximate demo estimates for educational planning — actual fares and hotel prices vary by season.</span>
+        </div>
+
+        <!-- Destination cards rendered by JavaScript -->
+        <div class="grid grid-4" id="allDestinationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE C: PLAN A TRIP
+         ---------------------------------------------------------------------- -->
+    <section id="page-plan" class="page" aria-labelledby="planHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow light">Trip Builder</span>
+          <h1 id="planHeading">Plan a Trip</h1>
+          <p>Fill in your trip details below to save it and unlock its dedicated Itinerary, Budget, and Expense Splitter.</p>
+        </div>
+      </div>
+
+      <div class="container section-tight">
+        <div class="two-col-layout">
+          <!-- Trip Creation / Edit Form -->
+          <div class="card form-card">
+            <div class="card-header-flex">
+              <h2 id="tripFormTitle">Create New Trip</h2>
+              <button type="button" class="btn btn-sm btn-ghost hidden" id="cancelEditTripBtn">Cancel Edit</button>
+            </div>
+
+            <form id="tripForm" novalidate>
+              <!-- Hidden field stores trip ID when editing an existing trip -->
+              <input type="hidden" id="editTripId" value="" />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="tripName">Trip Name <span class="req">*</span></label>
+                  <input type="text" id="tripName" class="form-control" placeholder="e.g., Goa College Reunion" required />
+                  <small class="error-msg" id="err-tripName"></small>
+                </div>
+                <div class="form-group">
+                  <label for="tripDestination">Destination <span class="req">*</span></label>
+                  <select id="tripDestination" class="form-control" required></select>
+                  <small class="error-msg" id="err-tripDestination"></small>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="tripStartCity">Starting City <span class="req">*</span></label>
+                  <input type="text" id="tripStartCity" class="form-control" placeholder="e.g., Mumbai" required />
+                  <small class="error-msg" id="err-tripStartCity"></small>
+                </div>
+                <div class="form-group">
+                  <label for="tripTravellerCount">Number of Travellers <span class="req">*</span></label>
+                  <input type="number" id="tripTravellerCount" class="form-control" min="1" max="30" value="4" required />
+                  <small class="error-msg" id="err-tripTravellerCount"></small>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="tripDeparture">Departure Date <span class="req">*</span></label>
+                  <input type="date" id="tripDeparture" class="form-control" required />
+                  <small class="error-msg" id="err-tripDeparture"></small>
+                </div>
+                <div class="form-group">
+                  <label for="tripReturn">Return Date <span class="req">*</span></label>
+                  <input type="date" id="tripReturn" class="form-control" required />
+                  <small class="error-msg" id="err-tripReturn"></small>
+                </div>
+              </div>
+
+              <!-- Travel Style Cards -->
+              <div class="form-group">
+                <label>Travel Style <span class="req">*</span></label>
+                <div class="style-selector" id="travelStyleSelector">
+                  <label class="style-option">
+                    <input type="radio" name="travelStyle" value="Budget" />
+                    <span class="style-box">
+                      <strong>Budget</strong>
+                      <small>Hostels &amp; local eats (0.75×)</small>
+                    </span>
+                  </label>
+                  <label class="style-option">
+                    <input type="radio" name="travelStyle" value="Standard" checked />
+                    <span class="style-box">
+                      <strong>Standard</strong>
+                      <small>3-star hotels &amp; comfort (1.0×)</small>
+                    </span>
+                  </label>
+                  <label class="style-option">
+                    <input type="radio" name="travelStyle" value="Premium" />
+                    <span class="style-box">
+                      <strong>Premium</strong>
+                      <small>Resorts &amp; curated dining (1.5×)</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Preferred Transport (Maps directly to C++ Transport inheritance!) -->
+              <div class="form-group">
+                <label for="tripTransport">Preferred Transport Mode</label>
+                <select id="tripTransport" class="form-control">
+                  <option value="Bus">Bus (Affordable road travel)</option>
+                  <option value="Train" selected>Train (Balanced comfort &amp; fare)</option>
+                  <option value="Flight">Flight (Fastest air travel)</option>
+                </select>
+              </div>
+
+              <!-- Group Travellers (for Expense Splitting) -->
+              <div class="form-group">
+                <label>Group Members (Demo Travellers + Custom Names)</label>
+                <div class="traveller-picker" id="tripTravellerPicker"></div>
+                <div class="inline-add-row">
+                  <input type="text" id="newTravellerName" class="form-control" placeholder="Add another friend's name..." />
+                  <button type="button" class="btn btn-outline" id="addTravellerBtn">Add</button>
+                </div>
+                <small class="form-hint">Select who is joining so they appear automatically in the Expense Splitter.</small>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-accent btn-lg" id="saveTripBtn">Save Trip</button>
+                <button type="reset" class="btn btn-outline" id="resetTripFormBtn">Clear Form</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live Trip Estimate Sidebar -->
+          <aside class="card summary-card sticky-card">
+            <h3>Live Trip Preview</h3>
+            <p class="muted small">Updates automatically as you fill out the form.</p>
+            <div class="preview-dest-banner" id="previewDestBanner">
+              <img id="previewDestImg" src="images/goa.jpg" alt="Destination preview" />
+              <div class="preview-dest-overlay">
+                <span class="badge badge-sky" id="previewStyleBadge">Standard</span>
+                <h4 id="previewDestName">Goa</h4>
+              </div>
+            </div>
+            <ul class="summary-list">
+              <li><span>Duration</span><strong id="previewDuration">5 Days</strong></li>
+              <li><span>Travellers</span><strong id="previewTravellers">4 People</strong></li>
+              <li><span>Transport Mode</span><strong id="previewTransport">Train</strong></li>
+              <li><span>Est. Per Person</span><strong id="previewPerPerson">₹0</strong></li>
+            </ul>
+            <div class="summary-total">
+              <span>Estimated Group Budget</span>
+              <strong id="previewTotalBudget">₹0</strong>
+            </div>
+            <p class="disclaimer-tiny">
+              *Approximate demo estimate based on destination averages and travel style — not live pricing.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE D: ITINERARY PLANNER
+         ---------------------------------------------------------------------- -->
+    <section id="page-itinerary" class="page" aria-labelledby="itineraryHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow light">Day-by-Day Schedule</span>
+          <h1 id="itineraryHeading">Itinerary Planner</h1>
+          <p>Organise daily sightseeing, travel times, and activities. Edit or delete plans anytime.</p>
+        </div>
+      </div>
+
+      <div class="container section-tight">
+        <!-- Shared Trip Selector -->
+        <div class="trip-selector-bar card">
+          <div class="selector-group">
+            <label for="itineraryTripSelect">Select Trip:</label>
+            <select id="itineraryTripSelect" class="form-control"></select>
+          </div>
+          <div class="selector-meta" id="itineraryTripMeta"></div>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Add/Edit Activity Form -->
+          <div class="card form-card sticky-card">
+            <div class="card-header-flex">
+              <h2 id="itineraryFormTitle">Add Activity</h2>
+              <button type="button" class="btn btn-sm btn-ghost hidden" id="cancelEditActivityBtn">Cancel</button>
+            </div>
+
+            <form id="itineraryForm" novalidate>
+              <input type="hidden" id="editActivityId" value="" />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="actDay">Day Number <span class="req">*</span></label>
+                  <input type="number" id="actDay" class="form-control" min="1" max="30" value="1" required />
+                </div>
+                <div class="form-group">
+                  <label for="actTime">Time <span class="req">*</span></label>
+                  <input type="time" id="actTime" class="form-control" value="09:30" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="actTitle">Activity Title <span class="req">*</span></label>
+                <input type="text" id="actTitle" class="form-control" placeholder="e.g., Visit Fort Aguada" required />
+                <small class="error-msg" id="err-actTitle"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="actLocation">Place / Location <span class="req">*</span></label>
+                <input type="text" id="actLocation" class="form-control" placeholder="e.g., North Goa" required />
+                <small class="error-msg" id="err-actLocation"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="actNotes">Notes (Optional)</label>
+                <textarea id="actNotes" class="form-control" rows="3" placeholder="Carry sunscreen, reach before sunset..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-accent btn-block" id="saveActivityBtn">Add to Itinerary</button>
+            </form>
+          </div>
+
+          <!-- Day-wise Timeline Display -->
+          <div class="itinerary-board" id="itineraryBoard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE E: BUDGET PLANNER
+         ---------------------------------------------------------------------- -->
+    <section id="page-budget" class="page" aria-labelledby="budgetHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow light">Smart Cost Estimator</span>
+          <h1 id="budgetHeading">Budget Planner</h1>
+          <p>Estimate your group's spending across all 5 categories and see exact total and per-person costs.</p>
+        </div>
+      </div>
+
+      <div class="container section-tight">
+        <!-- Trip Selector -->
+        <div class="trip-selector-bar card">
+          <div class="selector-group">
+            <label for="budgetTripSelect">Select Trip:</label>
+            <select id="budgetTripSelect" class="form-control"></select>
+          </div>
+          <div class="selector-actions">
+            <button type="button" class="btn btn-sm btn-outline" id="autoFillBudgetBtn">Auto-Fill Estimate</button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-3 kpi-grid">
+          <div class="kpi-card kpi-navy">
+            <span>Total Estimated Budget</span>
+            <strong id="budgetTotalValue">₹0</strong>
+            <small id="budgetTravellersNote">For 0 travellers</small>
+          </div>
+          <div class="kpi-card kpi-sky">
+            <span>Cost Per Person</span>
+            <strong id="budgetPerPersonValue">₹0</strong>
+            <small>Equal estimated share</small>
+          </div>
+          <div class="kpi-card kpi-orange">
+            <span>Average Daily Spend</span>
+            <strong id="budgetDailyValue">₹0</strong>
+            <small id="budgetDaysNote">Across 0 days</small>
+          </div>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Budget Input Controls -->
+          <div class="card form-card">
+            <h2>Category Estimates (Total Group Cost)</h2>
+            <p class="muted small">Adjust any category manually, or use the Transport Fare Calculator below.</p>
+
+            <!-- Transport Fare Estimator (mirrors C++ Bus/Train/Flight polymorphism) -->
+            <div class="sub-panel">
+              <div class="sub-panel-head">
+                <h4>Transport Fare Estimator</h4>
+                <span class="badge badge-navy">C++ Polymorphism Ready</span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="calcTransportMode">Mode</label>
+                  <select id="calcTransportMode" class="form-control">
+                    <option value="Bus">Bus (₹1.8/km + base ₹250)</option>
+                    <option value="Train">Train (₹1.2/km + base ₹400)</option>
+                    <option value="Flight">Flight (₹5.5/km + base ₹1,800)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="calcDistanceKm">One-Way Distance (km)</label>
+                  <input type="number" id="calcDistanceKm" class="form-control" min="50" max="5000" value="600" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary" id="applyTransportCalcBtn">Calculate Round-Trip Transport</button>
+            </div>
+
+            <form id="budgetForm">
+              <div class="budget-input-list">
+                <div class="budget-row">
+                  <label for="budTransport">Transportation (₹)</label>
+                  <input type="number" id="budTransport" class="form-control budget-input" min="0" step="100" value="0" />
+                </div>
+                <div class="budget-row">
+                  <label for="budAccommodation">Accommodation (₹)</label>
+                  <input type="number" id="budAccommodation" class="form-control budget-input" min="0" step="100" value="0" />
+                </div>
+                <div class="budget-row">
+                  <label for="budFood">Food &amp; Dining (₹)</label>
+                  <input type="number" id="budFood" class="form-control budget-input" min="0" step="100" value="0" />
+                </div>
+                <div class="budget-row">
+                  <label for="budActivities">Activities &amp; Entry Fees (₹)</label>
+                  <input type="number" id="budActivities" class="form-control budget-input" min="0" step="100" value="0" />
+                </div>
+                <div class="budget-row">
+                  <label for="budOther">Other Expenses (₹)</label>
+                  <input type="number" id="budOther" class="form-control budget-input" min="0" step="100" value="0" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-accent">Save Budget to Trip</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Visual Breakdown Chart -->
+          <div class="card">
+            <h2>Budget Breakdown</h2>
+            <p class="muted small">Percentage share of each category in your estimated trip budget.</p>
+            <div class="chart-bars" id="budgetChartBars"></div>
+
+            <div class="budget-compare-box" id="budgetCompareBox">
+              <!-- Compares Estimated Budget vs Actual Logged Expenses -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE F: EXPENSE SPLITTER (CORE FEATURE)
+         ---------------------------------------------------------------------- -->
+    <section id="page-expenses" class="page" aria-labelledby="expensesHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow light">Core Feature · Equal Split</span>
+          <h1 id="expensesHeading">Expense Splitter</h1>
+          <p>Log shared bills, choose who paid and who participated, and immediately see who paid and who owes money.</p>
+        </div>
+      </div>
+
+      <div class="container section-tight">
+        <!-- Trip Selector -->
+        <div class="trip-selector-bar card">
+          <div class="selector-group">
+            <label for="expenseTripSelect">Select Trip:</label>
+            <select id="expenseTripSelect" class="form-control"></select>
+          </div>
+          <span class="badge badge-orange">Equal-Split Demo · No Real Payment Transfers</span>
+        </div>
+
+        <!-- Expense KPIs -->
+        <div class="grid grid-4 kpi-grid">
+          <div class="kpi-card kpi-navy">
+            <span>Total Group Spent</span>
+            <strong id="expTotalSpent">₹0</strong>
+          </div>
+          <div class="kpi-card kpi-sky">
+            <span>Expenses Logged</span>
+            <strong id="expCount">0</strong>
+          </div>
+          <div class="kpi-card kpi-orange">
+            <span>Avg. Cost / Person</span>
+            <strong id="expAvgPerson">₹0</strong>
+          </div>
+          <div class="kpi-card kpi-white">
+            <span>Largest Single Bill</span>
+            <strong id="expLargest">₹0</strong>
+          </div>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Add / Edit Expense Form -->
+          <div class="card form-card">
+            <div class="card-header-flex">
+              <h2 id="expenseFormTitle">Add Expense</h2>
+              <button type="button" class="btn btn-sm btn-ghost hidden" id="cancelEditExpenseBtn">Cancel</button>
+            </div>
+
+            <form id="expenseForm" novalidate>
+              <input type="hidden" id="editExpenseId" value="" />
+
+              <div class="form-group">
+                <label for="expTitle">Expense Title <span class="req">*</span></label>
+                <input type="text" id="expTitle" class="form-control" placeholder="e.g., Beach Shack Dinner" required />
+                <small class="error-msg" id="err-expTitle"></small>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="expAmount">Amount (₹) <span class="req">*</span></label>
+                  <input type="number" id="expAmount" class="form-control" min="1" step="0.01" placeholder="e.g., 2400" required />
+                  <small class="error-msg" id="err-expAmount"></small>
+                </div>
+                <div class="form-group">
+                  <label for="expCategory">Category</label>
+                  <select id="expCategory" class="form-control">
+                    <option value="Food">Food</option>
+                    <option value="Accommodation">Accommodation</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Activities">Activities</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="expPaidBy">Who Paid? <span class="req">*</span></label>
+                <select id="expPaidBy" class="form-control" required></select>
+              </div>
+
+              <div class="form-group">
+                <div class="label-with-actions">
+                  <label>Split Equally Among: <span class="req">*</span></label>
+                  <div>
+                    <button type="button" class="link-btn" id="selectAllParticipants">Select All</button>
+                    <button type="button" class="link-btn" id="clearAllParticipants">Clear</button>
+                  </div>
+                </div>
+                <div class="checkbox-grid" id="expParticipantsGrid"></div>
+                <small class="error-msg" id="err-expParticipants"></small>
+              </div>
+
+              <!-- Live share preview -->
+              <div class="share-preview" id="expSharePreview">
+                Enter an amount and select participants to preview each person's equal share.
+              </div>
+
+              <button type="submit" class="btn btn-accent btn-block" id="saveExpenseBtn">Add &amp; Split Expense</button>
+            </form>
+          </div>
+
+          <!-- Balances & Who Owes Whom -->
+          <div class="card">
+            <h2>Balances &amp; Settlement Summary</h2>
+            <p class="muted small">Net Balance = Total Paid − Total Share. Positive means the person gets money back; negative means they owe money.</p>
+            <div class="balance-list" id="expenseBalancesList"></div>
+
+            <div class="settlement-box">
+              <h3>Who Owes Whom (Suggested Settlements)</h3>
+              <p class="disclaimer-tiny">Calculations only — settle offline or via your preferred app. TripCraft does not process payments.</p>
+              <div id="settlementSuggestions"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expense History Table -->
+        <div class="card table-card">
+          <div class="card-header-flex">
+            <h2>Expense History</h2>
+            <span class="muted small" id="expHistoryCountLabel">0 expenses</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Paid By</th>
+                  <th>Participants</th>
+                  <th>Share / Person</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="expenseTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE G: MY TRIPS
+         ---------------------------------------------------------------------- -->
+    <section id="page-trips" class="page" aria-labelledby="tripsHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow light">Saved Journeys</span>
+          <h1 id="tripsHeading">My Trips</h1>
+          <p>View, edit, or delete your planned group trips, and jump straight into each trip's itinerary, budget, or expenses.</p>
+        </div>
+      </div>
+
+      <div class="container section-tight">
+        <div class="filter-bar">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="tripSearch" class="form-control" placeholder="Search saved trips by name or destination..." />
+          </div>
+          <button type="button" class="btn btn-accent" data-goto="plan">+ Plan New Trip</button>
+        </div>
+
+        <div class="grid grid-3" id="myTripsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE H: ABOUT TRIPCRAFT
+         ---------------------------------------------------------------------- -->
+    <section id="page-about" class="page" aria-labelledby="aboutHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow light">Project Overview</span>
+          <h1 id="aboutHeading">About TripCraft</h1>
+          <p>A modern group travel planning and expense management system built as a 2nd-year B.Tech IT OOPM mini project.</p>
+        </div>
+      </div>
+
+      <div class="container section-tight">
+        <div class="two-col-layout">
+          <div class="card">
+            <h2>Our Purpose</h2>
+            <p>
+              Planning a trip with friends or family should be exciting — not lost inside hundreds of chat messages and messy spreadsheets.
+              <strong>TripCraft</strong> brings itinerary planning, budget estimation, and equal expense splitting into one clear web platform.
+            </p>
+            <h3 class="mt-md">Problems We Solve</h3>
+            <ul class="check-list">
+              <li>Eliminates confusion over trip dates, destinations, and daily schedules.</li>
+              <li>Gives transparent category-wise budget estimates before the trip begins.</li>
+              <li>Tracks who paid for each shared bill and calculates fair per-person shares.</li>
+              <li>Generates easy-to-read settlement summaries showing who owes whom.</li>
+            </ul>
+            <div class="info-banner mt-md">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <span><strong>Academic Project Scope:</strong> Uses demo traveller accounts and approximate budget estimates. Live ticket bookings, real-time pricing, and online payment transfers are intentionally excluded.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Technology Architecture</h2>
+            <div class="stack-list">
+              <div class="stack-item">
+                <span class="stack-tag">Frontend</span>
+                <div>
+                  <strong>HTML5, CSS3 &amp; JavaScript</strong>
+                  <p>Responsive UI, form validation, interactive charts, and REST API calls via <code>fetch()</code>.</p>
+                </div>
+              </div>
+              <div class="stack-item">
+                <span class="stack-tag tag-navy">Backend</span>
+                <div>
+                  <strong>C++17 + Crow Framework</strong>
+                  <p>High-performance HTTP routing and REST APIs implementing genuine OOP business logic.</p>
+                </div>
+              </div>
+              <div class="stack-item">
+                <span class="stack-tag tag-sky">Database</span>
+                <div>
+                  <strong>SQLite3 (<code>tripcraft.db</code>)</strong>
+                  <p>Relational storage for destinations, travellers, trips, itineraries, and expenses.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12 C++ OOP Concepts Grid -->
+        <div class="card mt-lg">
+          <div class="section-header">
+            <span class="section-eyebrow">OOPM Syllabus Mapping</span>
+            <h2>12 C++ OOP Concepts Planned for the Backend</h2>
+          </div>
+          <div class="grid grid-4 oop-grid">
+            <div class="oop-pill"><strong>Classes &amp; Objects</strong><span>Trip, Expense, Budget, Traveller, Destination, Itinerary</span></div>
+            <div class="oop-pill"><strong>Encapsulation</strong><span>Private data with validated getters &amp; setters</span></div>
+            <div class="oop-pill"><strong>Inheritance</strong><span>Transport → Bus, Train, Flight</span></div>
+            <div class="oop-pill"><strong>Polymorphism</strong><span>Virtual <code>calculateFare()</code> overridden per mode</span></div>
+            <div class="oop-pill"><strong>Abstraction</strong><span>Abstract base classes hiding fare &amp; cost formulas</span></div>
+            <div class="oop-pill"><strong>Constructors &amp; Destructors</strong><span>Safe initialization &amp; resource cleanup</span></div>
+            <div class="oop-pill"><strong>Function Overloading</strong><span>Multiple <code>addExpense()</code> signatures</span></div>
+            <div class="oop-pill"><strong>Operator Overloading</strong><span><code>operator+</code> to combine Expense objects</span></div>
+            <div class="oop-pill"><strong>Static Members</strong><span><code>Trip::totalTripsCreated</code> counter</span></div>
+            <div class="oop-pill"><strong>Friend Function</strong><span>Controlled access to private expense data</span></div>
+            <div class="oop-pill"><strong>File Handling</strong><span>Export/read trip records using <code>fstream</code></span></div>
+            <div class="oop-pill"><strong>Exception Handling</strong><span><code>try/catch</code> validation for bad inputs</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PAGE I: CONTACT US
+         ---------------------------------------------------------------------- -->
+    <section id="page-contact" class="page" aria-labelledby="contactHeading">
+      <div class="page-banner">
+        <div class="container">
+          <span class="section-eyebrow light">Get in Touch</span>
+          <h1 id="contactHeading">Contact Us</h1>
+          <p>Have feedback, feature ideas, or questions about the TripCraft OOPM project? Send us a message below.</p>
+        </div>
+      </div>
+
+      <div class="container section-tight">
+        <div class="two-col-layout">
+          <div class="card form-card">
+            <h2>Send a Message</h2>
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="contactName">Full Name <span class="req">*</span></label>
+                <input type="text" id="contactName" class="form-control" placeholder="Your name" required />
+                <small class="error-msg" id="err-contactName"></small>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="contactEmail" class="form-control" placeholder="you@example.com" required />
+                <small class="error-msg" id="err-contactEmail"></small>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Message <span class="req">*</span></label>
+                <textarea id="contactMessage" class="form-control" rows="5" placeholder="Write your feedback or question..." required></textarea>
+                <small class="error-msg" id="err-contactMessage"></small>
+              </div>
+              <button type="submit" class="btn btn-accent btn-lg">Send Message</button>
+            </form>
+            <div id="contactSuccess" class="success-banner hidden">
+              Thank you! Your message has been saved successfully.
+            </div>
+          </div>
+
+          <aside class="card contact-info-card">
+            <h2>Project Details</h2>
+            <p class="muted">TripCraft is built as an academic mini project demonstrating Object-Oriented Programming in C++ paired with a modern responsive web interface.</p>
+            <ul class="contact-details">
+              <li>
+                <strong>Course:</strong>
+                <span>2nd Year B.Tech — Information Technology (OOPM)</span>
+              </li>
+              <li>
+                <strong>Support Email:</strong>
+                <span>hello@tripcraft.demo (sample project address)</span>
+              </li>
+              <li>
+                <strong>Saved Messages:</strong>
+                <span id="contactCountLabel">0 messages submitted in this session/browser</span>
+              </li>
+            </ul>
+            <div class="mini-messages" id="recentMessagesBox"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          </span>
+          <span class="brand-name">Trip<span>Craft</span></span>
+        </div>
+        <p class="footer-tagline">Plan Together. Travel Better. Explore More.</p>
+        <p class="footer-desc">Group Travel Planning &amp; Expense Management System built with HTML5, CSS3, JavaScript, C++17 (Crow), and SQLite3.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-goto="home">Home</button></li>
+          <li><button type="button" data-goto="destinations">Explore Destinations</button></li>
+          <li><button type="button" data-goto="plan">Plan a Trip</button></li>
+          <li><button type="button" data-goto="trips">My Trips</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Planning Tools</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-goto="itinerary">Itinerary Planner</button></li>
+          <li><button type="button" data-goto="budget">Budget Planner</button></li>
+          <li><button type="button" data-goto="expenses">Expense Splitter</button></li>
+          <li><button type="button" data-goto="about">About &amp; OOPM Map</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Honest Notice</h4>
+        <p class="footer-desc">
+          Destination prices are estimated demo values only. TripCraft does not process real ticket bookings or financial transfers.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 TripCraft — B.Tech IT OOPM Mini Project</span>
+        <span>Built step by step for learning &amp; viva readiness</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       REUSABLE MODALS (Destination Details, Trip Overview, Delete Confirm)
+       ======================================================================== -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog" id="modalDialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Main JavaScript file (loaded at bottom so HTML DOM is ready) -->
+  <script src="script.js"></script>
+</body>
+</html>
